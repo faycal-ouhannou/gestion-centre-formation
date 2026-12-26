@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../../../../../../Source/Repos/gestion-centre-formation/src/GestionCentreFormation/GestionCentreFormation.Business/GestionCentreFormation.Business.csproj" Id="38b1bb89-e140-4eff-915a-6853b367a226" />
+  <Project Path="../../../../../../Source/Repos/gestion-centre-formation/src/GestionCentreFormation/GestionCentreFormation.DataAccess/GestionCentreFormation.DataAccess.csproj" Id="4a7b6262-0bf1-494d-b9b1-e1e6e5d6785d" />
+  <Project Path="../../../../../../Source/Repos/gestion-centre-formation/src/GestionCentreFormation/GestionCentreFormation/GestionCentreFormation.csproj" />
+</Solution>

@@ -1,0 +1,57 @@
+﻿@page
+@model GestionCentreFormation.Pages.Compte.ConnexionModel
+
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="container mt-5" style="max-width: 450px;">
+
+    <div class="card shadow">
+        <div class="card-body p-4">
+
+            <h2 class="text-center mb-4">Connexion</h2>
+
+            @if (!string.IsNullOrEmpty(Model.MessageErreur))
+            {
+                <div class="alert alert-danger">
+                    @Model.MessageErreur
+                </div>
+            }
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        Adresse e-mail
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="exemple@email.com"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MotDePasse" class="form-label">
+                        Mot de passe
+                    </label>
+
+                    <input asp-for="MotDePasse"
+                           type="password"
+                           class="form-control"
+                           placeholder="Votre mot de passe"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Se connecter
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

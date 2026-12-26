@@ -1,0 +1,22 @@
+﻿@page
+@model GestionCentreFormation.Pages.Compte.DeconnexionModel
+
+@{
+    ViewData["Title"] = "Déconnexion";
+}
+
+<div class="container mt-4">
+    <h2>Déconnexion</h2>
+
+    <p>Voulez-vous vraiment vous déconnecter ?</p>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">
+            Se déconnecter
+        </button>
+
+        <a asp-page="/Index" class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>
