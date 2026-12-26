@@ -1,0 +1,7 @@
+
+<Solution>
+  <Project Path="GestionCentreFormation/GestionCentreFormation.csproj" />
+  <Project Path="GestionCentreFormation.Business/GestionCentreFormation.Business.csproj" />
+  <Project Path="GestionCentreFormation.DataAccess/GestionCentreFormation.DataAccess.csproj" />
+  <Project Path="HashGenerator/HashGenerator.csproj" Id="9609ebf4-78df-43f0-899a-75a49c6840f7" />
+</Solution>

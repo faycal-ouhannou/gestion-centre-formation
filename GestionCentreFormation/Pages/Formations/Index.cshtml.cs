@@ -1,0 +1,26 @@
+
+using GestionCentreFormation.Business.Services;
+using GestionCentreFormation.DataAccess.Entities;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
+
+namespace GestionCentreFormation.Pages.Formations
+{
+    [Authorize]
+    public class IndexModel : PageModel
+    {
+        private readonly FormationService _formationService;
+
+        public IndexModel(FormationService formationService)
+        {
+            _formationService = formationService;
+        }
+
+        public List<Formation> Formations { get; set; } = new();
+
+        public async Task OnGetAsync()
+        {
+            Formations = await _formationService.GetAllFormationsAsync();
+        }
+    }
+}
