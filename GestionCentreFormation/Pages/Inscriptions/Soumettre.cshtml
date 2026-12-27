@@ -1,0 +1,73 @@
+﻿@page
+@model GestionCentreFormation.Pages.Inscriptions.SoumettreModel
+
+@{
+    ViewData["Title"] = "Soumettre une demande d'inscription";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body p-4">
+
+            <h2 class="mb-4">Soumettre une demande d'inscription</h2>
+
+            @if (!string.IsNullOrEmpty(Model.MessageSucces))
+            {
+                <div class="alert alert-success">
+                    @Model.MessageSucces
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.MessageErreur))
+            {
+                <div class="alert alert-danger">
+                    @Model.MessageErreur
+                </div>
+            }
+
+            @if (Model.Sessions.Count == 0)
+            {
+                <div class="alert alert-info">
+                    Aucune session disponible pour le moment.
+                </div>
+            }
+            else
+            {
+                <form method="post">
+
+                    <div class="mb-3">
+                        <label asp-for="IdSession" class="form-label">
+                            Choisir une session
+                        </label>
+
+                        <select asp-for="IdSession"
+                                class="form-select"
+                                required>
+                            <option value="">-- Sélectionner une session --</option>
+
+                            @foreach (var session in Model.Sessions)
+                            {
+                                <option value="@session.IdSession">
+                                    @session.Formation.Intitule
+                                    — Début : @session.DateDebut.ToString("dd/MM/yyyy")
+                                    — Fin : @session.DateFin.ToString("dd/MM/yyyy")
+                                    — Formateur : @session.Formateur.Prenom @session.Formateur.Nom
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Soumettre ma demande
+                    </button>
+
+                    <a asp-page="/Candidat/Index" class="btn btn-secondary">
+                        Retour
+                    </a>
+
+                </form>
+            }
+
+        </div>
+    </div>
+</div>

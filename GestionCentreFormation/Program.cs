@@ -4,6 +4,8 @@ using GestionCentreFormation.Business.Services;
 using GestionCentreFormation.DataAccess.Context;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using GestionCentreFormation.DataAccess.Repositories;
+using GestionCentreFormation.Business.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,8 @@ builder.Services.AddScoped<SessionFormationService>();
 // Injection des dépendances - Authentification
 builder.Services.AddScoped<UtilisateurRepository>();
 builder.Services.AddScoped<AuthentificationService>();
+builder.Services.AddScoped<InscriptionRepository>();
+builder.Services.AddScoped<InscriptionService>();
 
 // Configuration de MySQL
 var connectionString = builder.Configuration
