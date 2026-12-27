@@ -30,5 +30,19 @@ namespace GestionCentreFormation.DataAccess.Repositories
                 .AsNoTracking()
                 .FirstOrDefaultAsync(f => f.IdFormation == id);
         }
+
+        // Vérifier si le code existe déjà
+        public async Task<bool> CodeExisteAsync(string code)
+        {
+            return await _context.Formations
+                .AnyAsync(f => f.Code == code);
+        }
+
+        // Ajouter une nouvelle formation
+        public async Task AjouterAsync(Formation formation)
+        {
+            await _context.Formations.AddAsync(formation);
+            await _context.SaveChangesAsync();
+        }
     }
 }

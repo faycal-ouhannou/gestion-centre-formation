@@ -1,0 +1,58 @@
+﻿@page
+@model GestionCentreFormation.Pages.Formations.AjouterModel
+
+@{
+    ViewData["Title"] = "Ajouter une formation";
+}
+
+<div class="container mt-4">
+    <h2>Ajouter une formation</h2>
+    <p class="text-muted">Remplissez les informations de la nouvelle formation.</p>
+
+    @if (!string.IsNullOrEmpty(Model.MessageErreur))
+    {
+        <div class="alert alert-danger">
+            @Model.MessageErreur
+        </div>
+    }
+
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Formation.Code" class="form-label">Code</label>
+            <input asp-for="Formation.Code" class="form-control" placeholder="Ex : F004" />
+            <span asp-validation-for="Formation.Code" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Formation.Intitule" class="form-label">Intitulé</label>
+            <input asp-for="Formation.Intitule" class="form-control" placeholder="Nom de la formation" />
+            <span asp-validation-for="Formation.Intitule" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Formation.Description" class="form-label">Description</label>
+            <textarea asp-for="Formation.Description" class="form-control" rows="4"
+                      placeholder="Description de la formation"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Formation.Duree" class="form-label">Durée (heures)</label>
+            <input asp-for="Formation.Duree" type="number" min="1" class="form-control" />
+            <span asp-validation-for="Formation.Duree" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Formation.Tarif" class="form-label">Tarif (DH)</label>
+            <input asp-for="Formation.Tarif" type="number" min="0" step="0.01" class="form-control" />
+            <span asp-validation-for="Formation.Tarif" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Ajouter la formation
+        </button>
+
+        <a asp-page="/Formations/Index" class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>

@@ -18,9 +18,13 @@ namespace GestionCentreFormation.Pages.Formations
 
         public List<Formation> Formations { get; set; } = new();
 
+        public string? MessageSucces { get; set; }
+
         public async Task OnGetAsync()
         {
             Formations = await _formationService.GetAllFormationsAsync();
+
+            MessageSucces = TempData["MessageSucces"] as string;
         }
     }
 }

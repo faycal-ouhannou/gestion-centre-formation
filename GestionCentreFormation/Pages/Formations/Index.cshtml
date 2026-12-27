@@ -7,7 +7,26 @@
 
 <div class="container mt-4">
 
-    <h1 class="mb-4">Catalogue des formations</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>Catalogue des formations</h1>
+        @if (!string.IsNullOrEmpty(Model.MessageSucces))
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @Model.MessageSucces
+                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="Fermer"></button>
+            </div>
+        }
+        @if (User.IsInRole("Responsable"))
+        {
+            <a asp-page="/Formations/Ajouter" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i>
+                Ajouter une formation
+            </a>
+        }
+
+    </div>
 
     @if (Model.Formations.Any())
     {
@@ -35,7 +54,7 @@
 
                             <p>
                                 <strong>Durée :</strong>
-                                @formation.Duree
+                                @formation.Duree heures
                             </p>
 
                             <p>
