@@ -101,5 +101,6 @@ namespace GestionCentreFormation.DataAccess.Repositories
                     i.IdSession == idSession &&
                     i.Statut == "Acceptée");
         }
+
     }
 }

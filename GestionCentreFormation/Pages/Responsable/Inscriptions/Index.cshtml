@@ -1,0 +1,106 @@
+﻿@page
+@model GestionCentreFormation.Pages.Responsable.Inscriptions.IndexModel
+
+@{
+    ViewData["Title"] = "Demandes d'inscription";
+}
+
+<div class="container mt-4">
+
+    <h2>Liste des demandes d'inscription</h2>
+
+    <p class="text-muted">
+        Nombre total de demandes :
+        <strong>@Model.TotalDemandes</strong>
+    </p>
+    @if (!string.IsNullOrEmpty(Model.MessageSucces))
+    {
+        <div class="alert alert-success">
+            @Model.MessageSucces
+        </div>
+    }
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+
+            @if (Model.Inscriptions.Any())
+            {
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Candidat</th>
+                            <th>Formation</th>
+                            <th>Date demande</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var inscription in Model.Inscriptions)
+                        {
+                            <tr>
+                                <td>@inscription.ReferenceDossier</td>
+
+                                <td>
+                                    @inscription.Candidat.Prenom
+                                    @inscription.Candidat.Nom
+                                </td>
+
+                                <td>
+                                    @inscription.SessionFormation.Formation.Intitule
+                                </td>
+
+                                <td>
+                                    @inscription.DateDemande.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @if (inscription.Statut == "Acceptée")
+                                    {
+                                        <span class="badge bg-success">
+                                            Acceptée
+                                        </span>
+                                    }
+                                    else if (inscription.Statut == "Refusée")
+                                    {
+                                        <span class="badge bg-danger">
+                                            Refusée
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            En attente
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-page="/Responsable/Inscriptions/Traiter"
+                                       asp-route-id="@inscription.IdInscription"
+                                       class="btn btn-primary btn-sm">
+                                        Traiter
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    Aucune demande d'inscription disponible.
+                </div>
+            }
+
+            <a asp-page="/Responsable/Index"
+               class="btn btn-secondary">
+                Retour
+            </a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,120 @@
+﻿@page "{id:int}"
+@model GestionCentreFormation.Pages.Responsable.Inscriptions.TraiterModel
+
+@{
+    ViewData["Title"] = "Traiter une demande";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body p-4">
+
+            <h2 class="mb-4">Traiter une demande d'inscription</h2>
+
+            @if (!string.IsNullOrEmpty(Model.MessageErreur))
+            {
+                <div class="alert alert-danger">
+                    @Model.MessageErreur
+                </div>
+            }
+
+            @if (Model.Inscription != null)
+            {
+                <h5>Informations du dossier</h5>
+
+                <p>
+                    <strong>Référence :</strong>
+                    @Model.Inscription.ReferenceDossier
+                </p>
+
+                <p>
+                    <strong>Candidat :</strong>
+                    @Model.Inscription.Candidat.Prenom
+                    @Model.Inscription.Candidat.Nom
+                </p>
+
+                <p>
+                    <strong>Email :</strong>
+                    @Model.Inscription.Candidat.Email
+                </p>
+
+                <p>
+                    <strong>Formation :</strong>
+                    @Model.Inscription.SessionFormation.Formation.Intitule
+                </p>
+
+                <p>
+                    <strong>Formateur :</strong>
+                    @Model.Inscription.SessionFormation.Formateur.Prenom
+                    @Model.Inscription.SessionFormation.Formateur.Nom
+                </p>
+
+                <p>
+                    <strong>Date de demande :</strong>
+                    @Model.Inscription.DateDemande.ToString("dd/MM/yyyy")
+                </p>
+
+                <p>
+                    <strong>Statut :</strong>
+                    @Model.Inscription.Statut
+                </p>
+
+                @if (Model.Inscription.Statut == "En attente")
+                {
+                    <hr />
+
+                    <form method="post"
+                          asp-page-handler="Accepter"
+                          asp-route-id="@Model.Inscription.IdInscription">
+
+                        <button type="submit" class="btn btn-success">
+                            Accepter la demande
+                        </button>
+                    </form>
+
+                    <hr />
+
+                    <form method="post"
+                          asp-page-handler="Refuser"
+                          asp-route-id="@Model.Inscription.IdInscription">
+
+                        <div class="mb-3">
+                            <label asp-for="MotifRefus" class="form-label">
+                                Motif du refus
+                            </label>
+
+                            <textarea asp-for="MotifRefus"
+                                      class="form-control"
+                                      rows="3"
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger">
+                            Refuser la demande
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-info mt-3">
+                        Cette demande a déjà été traitée.
+                    </div>
+
+                    @if (Model.Inscription.Statut == "Refusée")
+                    {
+                        <p>
+                            <strong>Motif du refus :</strong>
+                            @Model.Inscription.MotifRefus
+                        </p>
+                    }
+                }
+            }
+
+            <a asp-page="/Responsable/Inscriptions/Index"
+               class="btn btn-secondary mt-3">
+                Retour à la liste
+            </a>
+
+        </div>
+    </div>
+</div>

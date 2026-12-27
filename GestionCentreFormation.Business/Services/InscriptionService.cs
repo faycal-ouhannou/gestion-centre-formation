@@ -177,5 +177,6 @@ namespace GestionCentreFormation.Business.Services
 
             return (true, "La demande d'inscription a été refusée.");
         }
+       
     }
 }

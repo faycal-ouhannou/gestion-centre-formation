@@ -5,7 +5,6 @@ using GestionCentreFormation.DataAccess.Context;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Configuration de Razor Pages
@@ -22,6 +21,8 @@ builder.Services.AddScoped<SessionFormationService>();
 // Injection des dépendances - Authentification
 builder.Services.AddScoped<UtilisateurRepository>();
 builder.Services.AddScoped<AuthentificationService>();
+
+// Injection des dépendances - Inscriptions
 builder.Services.AddScoped<InscriptionRepository>();
 builder.Services.AddScoped<InscriptionService>();
 
@@ -58,7 +59,9 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Test de connexion MySQL
+// ==========================================
+// DIAGNOSTIC MYSQL
+// ==========================================
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider
@@ -66,9 +69,20 @@ using (var scope = app.Services.CreateScope())
 
     try
     {
-        bool connexion = db.Database.CanConnect();
+        Console.WriteLine("========== DIAGNOSTIC MYSQL ==========");
 
-        Console.WriteLine($"Connexion MySQL : {connexion}");
+        Console.WriteLine(
+            $"Base utilisée : {db.Database.GetDbConnection().Database}");
+
+        Console.WriteLine(
+            $"Serveur utilisé : {db.Database.GetDbConnection().DataSource}");
+
+        int total = db.Inscriptions.Count();
+
+        Console.WriteLine(
+            $"Nombre d'inscriptions : {total}");
+
+        Console.WriteLine("======================================");
     }
     catch (Exception ex)
     {
