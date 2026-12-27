@@ -44,5 +44,11 @@ namespace GestionCentreFormation.DataAccess.Repositories
             await _context.Formations.AddAsync(formation);
             await _context.SaveChangesAsync();
         }
+        // Modifier une formation existante
+        public async Task ModifierAsync(Formation formation)
+        {
+            _context.Formations.Update(formation);
+            await _context.SaveChangesAsync();
+        }
     }
 }

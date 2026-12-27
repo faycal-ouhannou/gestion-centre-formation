@@ -22,8 +22,10 @@ namespace GestionCentreFormation.Pages.Formations
 
         public async Task OnGetAsync()
         {
+            // Récupérer toutes les formations
             Formations = await _formationService.GetAllFormationsAsync();
 
+            // Récupérer le message de succès
             MessageSucces = TempData["MessageSucces"] as string;
         }
     }
