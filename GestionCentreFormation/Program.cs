@@ -4,8 +4,7 @@ using GestionCentreFormation.Business.Services;
 using GestionCentreFormation.DataAccess.Context;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using GestionCentreFormation.DataAccess.Repositories;
-using GestionCentreFormation.Business.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
