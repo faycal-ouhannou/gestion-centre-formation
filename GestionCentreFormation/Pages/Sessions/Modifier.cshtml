@@ -1,0 +1,79 @@
+﻿@page "{id:int}"
+@model GestionCentreFormation.Pages.Sessions.ModifierModel
+
+@{
+    ViewData["Title"] = "Modifier une session";
+}
+
+<div class="container mt-4">
+
+    <h2>Modifier une session</h2>
+
+    <p class="text-muted">
+        Modifiez les informations de la session sélectionnée.
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.MessageErreur))
+    {
+        <div class="alert alert-danger">
+            @Model.MessageErreur
+        </div>
+    }
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Session.IdSession" />
+
+        <div class="mb-3">
+            <label class="form-label">Formation</label>
+            <select asp-for="Session.IdFormation"
+                    asp-items="Model.Formations"
+                    class="form-select">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Formateur</label>
+            <select asp-for="Session.IdFormateur"
+                    asp-items="Model.Formateurs"
+                    class="form-select">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date de début</label>
+            <input type="date"
+                   name="Session.DateDebut"
+                   value="@Model.Session.DateDebut.ToString("yyyy-MM-dd")"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date de fin</label>
+            <input type="date"
+                   name="Session.DateFin"
+                   value="@Model.Session.DateFin.ToString("yyyy-MM-dd")"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Session.CapaciteMax" class="form-label">
+                Capacité maximale
+            </label>
+            <input asp-for="Session.CapaciteMax"
+                   type="number"
+                   min="1"
+                   class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Enregistrer les modifications
+        </button>
+
+        <a asp-page="/Sessions/Index" class="btn btn-secondary">
+            Annuler
+        </a>
+
+    </form>
+
+</div>

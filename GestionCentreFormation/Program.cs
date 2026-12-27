@@ -14,6 +14,10 @@ builder.Services.AddRazorPages();
 builder.Services.AddScoped<FormationRepository>();
 builder.Services.AddScoped<FormationService>();
 
+// Injection des dépendances - Sessions (US05)
+builder.Services.AddScoped<SessionFormationRepository>();
+builder.Services.AddScoped<SessionFormationService>();
+
 // Injection des dépendances - Authentification
 builder.Services.AddScoped<UtilisateurRepository>();
 builder.Services.AddScoped<AuthentificationService>();
