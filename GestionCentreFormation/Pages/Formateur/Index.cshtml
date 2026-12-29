@@ -15,27 +15,32 @@
 
     <div class="row mt-4">
 
+        <!-- Mes sessions -->
         <div class="col-md-6 mb-3">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
                     <h5>Mes sessions</h5>
+
                     <p>
-                        Consultez les sessions qui vous sont attribuées.
+                        Consultez les sessions de formation qui vous sont attribuées.
                     </p>
-                    <span class="text-muted">
-                        Fonctionnalité à développer.
-                    </span>
+
+                    <a asp-page="/Formateur/Sessions/Index"
+                       class="btn btn-primary">
+                        Consulter mes sessions
+                    </a>
                 </div>
             </div>
         </div>
 
+        <!-- Mes participants -->
         <div class="col-md-6 mb-3">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
                     <h5>Mes participants</h5>
 
                     <p>
-                        Consultez la liste des participants de vos sessions.
+                        Consultez la liste des participants inscrits à vos sessions.
                     </p>
 
                     <a asp-page="/Formateur/Participants/Index"

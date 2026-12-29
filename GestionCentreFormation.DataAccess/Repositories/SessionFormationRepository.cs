@@ -64,5 +64,16 @@ namespace GestionCentreFormation.DataAccess.Repositories
                 .OrderBy(u => u.Nom)
                 .ToListAsync();
         }
+        // US14 - Consulter les sessions affectées à un formateur
+        public async Task<List<SessionFormation>>
+            GetSessionsByFormateurIdAsync(int idFormateur)
+        {
+            return await _context.SessionsFormation
+                .Include(s => s.Formation)
+                .Include(s => s.Formateur)
+                .Where(s => s.IdFormateur == idFormateur)
+                .OrderBy(s => s.DateDebut)
+                .ToListAsync();
+        }
     }
 }

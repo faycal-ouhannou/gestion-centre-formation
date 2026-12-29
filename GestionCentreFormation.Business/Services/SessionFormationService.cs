@@ -109,5 +109,15 @@ namespace GestionCentreFormation.Business.Services
 
             return (true, "La session a été modifiée avec succès.");
         }
+        // US14 - Consulter les sessions affectées au formateur
+        public async Task<List<SessionFormation>>
+            GetSessionsByFormateurIdAsync(int idFormateur)
+        {
+            if (idFormateur <= 0)
+                return new List<SessionFormation>();
+
+            return await _sessionRepository
+                .GetSessionsByFormateurIdAsync(idFormateur);
+        }
     }
 }
