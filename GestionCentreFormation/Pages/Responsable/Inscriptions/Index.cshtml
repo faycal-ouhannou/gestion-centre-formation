@@ -16,7 +16,6 @@
         </div>
     }
 
-    <!-- Filtres -->
     <div class="card shadow-sm mb-4">
         <div class="card-body">
 
@@ -24,8 +23,7 @@
 
             <div class="d-flex flex-wrap gap-2 mt-3">
 
-                <a asp-page="./Index"
-                   class="btn btn-outline-primary">
+                <a asp-page="./Index" class="btn btn-outline-primary">
                     Toutes
                 </a>
 
@@ -51,7 +49,6 @@
         </div>
     </div>
 
-    <!-- Tableau des demandes -->
     <div class="card shadow-sm">
         <div class="card-body">
 
@@ -86,7 +83,7 @@
                                     </td>
 
                                     <td>
-                                        @inscription.SessionFormation?.Formation?.Intitule
+                                        @inscription.Formation?.Intitule
                                     </td>
 
                                     <td>
@@ -96,21 +93,15 @@
                                     <td>
                                         @if (inscription.Statut == "Acceptée")
                                         {
-                                            <span class="badge bg-success">
-                                                Acceptée
-                                            </span>
+                                            <span class="badge bg-success">Acceptée</span>
                                         }
                                         else if (inscription.Statut == "Refusée")
                                         {
-                                            <span class="badge bg-danger">
-                                                Refusée
-                                            </span>
+                                            <span class="badge bg-danger">Refusée</span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-warning text-dark">
-                                                En attente
-                                            </span>
+                                            <span class="badge bg-warning text-dark">En attente</span>
                                         }
                                     </td>
 

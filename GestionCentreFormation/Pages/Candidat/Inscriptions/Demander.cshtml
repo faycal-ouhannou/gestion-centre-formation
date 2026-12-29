@@ -1,0 +1,110 @@
+﻿
+@page
+@model GestionCentreFormation.Pages.Candidat.Inscriptions.DemanderModel
+
+@{
+    ViewData["Title"] = "Demander une inscription";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Demander une inscription</h2>
+
+    @if (!string.IsNullOrEmpty(Model.MessageErreur))
+    {
+        <div class="alert alert-danger">
+            @Model.MessageErreur
+        </div>
+    }
+
+    @if (Model.Formation != null && Model.ProfilCandidat != null)
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form method="post">
+
+                    <input type="hidden" asp-for="IdFormation" />
+
+                    <h4 class="mb-3">Informations du candidat</h4>
+
+                    <div class="mb-3">
+                        <label asp-for="Nom" class="form-label">Nom</label>
+                        <input asp-for="Nom"
+                               class="form-control"
+                               placeholder="Saisir votre nom"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Prenom" class="form-label">Prénom</label>
+                        <input asp-for="Prenom"
+                               class="form-control"
+                               placeholder="Saisir votre prénom"
+                               required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Email" class="form-label">
+                            Adresse électronique
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="exemple@email.com"
+                               required />
+                    </div>
+
+                    <hr />
+
+                    <h4 class="mb-3">Formation choisie</h4>
+
+                    <div class="mb-3">
+                        <label class="form-label">Intitulé</label>
+                        <input class="form-control"
+                               value="@Model.Formation.Intitule"
+                               readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Code</label>
+                        <input class="form-control"
+                               value="@Model.Formation.Code"
+                               readonly />
+                    </div>
+
+                    <div class="alert alert-info">
+                        Vérifiez vos informations avant de confirmer votre demande.
+                        Votre demande sera enregistrée avec le statut
+                        <strong>En attente</strong>.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Confirmer ma demande
+                    </button>
+
+                    <a asp-page="/Candidat/Formations/Index"
+                       class="btn btn-secondary">
+                        Annuler
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    }
+    else if (Model.Formation != null && Model.ProfilCandidat == null)
+    {
+        <div class="alert alert-warning">
+            Aucun profil candidat n'est associé à votre compte.
+            Veuillez contacter le Responsable.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            La formation demandée est introuvable.
+        </div>
+    }
+
+</div>

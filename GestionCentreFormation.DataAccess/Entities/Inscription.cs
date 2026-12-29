@@ -1,6 +1,4 @@
 ﻿
-using System;
-
 namespace GestionCentreFormation.DataAccess.Entities
 {
     public class Inscription
@@ -9,7 +7,9 @@ namespace GestionCentreFormation.DataAccess.Entities
 
         public int IdCandidat { get; set; }
 
-        public int IdSession { get; set; }
+        public int IdFormation { get; set; }
+
+        public int? IdSession { get; set; }
 
         public string ReferenceDossier { get; set; } = string.Empty;
 
@@ -22,7 +22,10 @@ namespace GestionCentreFormation.DataAccess.Entities
         // Relation avec Candidat
         public Candidat Candidat { get; set; } = null!;
 
-        // Relation avec SessionFormation
-        public SessionFormation SessionFormation { get; set; } = null!;
+        // Relation avec Formation
+        public Formation Formation { get; set; } = null!;
+
+        // Relation facultative avec SessionFormation
+        public SessionFormation? SessionFormation { get; set; }
     }
 }

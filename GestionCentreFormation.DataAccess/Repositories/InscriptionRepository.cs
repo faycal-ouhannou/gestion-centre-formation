@@ -22,6 +22,24 @@ namespace GestionCentreFormation.DataAccess.Repositories
                 .FirstOrDefaultAsync(c => c.IdUtilisateur == idUtilisateur);
         }
 
+        // US12 - Récupérer une formation
+        public async Task<Formation?> GetFormationByIdAsync(int idFormation)
+        {
+            return await _context.Formations
+                .AsNoTracking()
+                .FirstOrDefaultAsync(f => f.IdFormation == idFormation);
+        }
+
+        // US12 - Vérifier si le candidat a déjà demandé cette formation
+        public async Task<bool> ExisteDemandePourFormationAsync(
+            int idCandidat, int idFormation)
+        {
+            return await _context.Inscriptions
+                .AnyAsync(i =>
+                    i.IdCandidat == idCandidat &&
+                    i.IdFormation == idFormation);
+        }
+
         // US06 - Vérifier que la session existe
         public async Task<SessionFormation?> GetSessionByIdAsync(
             int idSession)
@@ -31,7 +49,7 @@ namespace GestionCentreFormation.DataAccess.Repositories
                 .FirstOrDefaultAsync(s => s.IdSession == idSession);
         }
 
-        // US06 - Vérifier les demandes en double
+        // US06 - Vérifier les demandes en double par session
         public async Task<bool> ExisteInscriptionAsync(
             int idCandidat, int idSession)
         {
@@ -41,14 +59,14 @@ namespace GestionCentreFormation.DataAccess.Repositories
                     i.IdSession == idSession);
         }
 
-        // US06 - Enregistrer une demande
+        // US06 / US12 - Enregistrer une demande
         public async Task AjouterAsync(Inscription inscription)
         {
             await _context.Inscriptions.AddAsync(inscription);
             await _context.SaveChangesAsync();
         }
 
-        // US06 - Récupérer les sessions disponibles
+        // US06 - Récupérer toutes les sessions futures
         public async Task<List<SessionFormation>> GetAllSessionsAsync()
         {
             return await _context.SessionsFormation
@@ -59,15 +77,28 @@ namespace GestionCentreFormation.DataAccess.Repositories
                 .ToListAsync();
         }
 
+        // US12 - Récupérer les sessions futures d'une formation
+        public async Task<List<SessionFormation>> GetSessionsByFormationIdAsync(
+            int idFormation)
+        {
+            return await _context.SessionsFormation
+                .Include(s => s.Formation)
+                .Include(s => s.Formateur)
+                .Where(s =>
+                    s.IdFormation == idFormation &&
+                    s.DateFin >= DateTime.Today)
+                .OrderBy(s => s.DateDebut)
+                .ToListAsync();
+        }
+
         // US07 - Récupérer toutes les demandes
         public async Task<List<Inscription>> GetAllInscriptionsAsync()
         {
             return await _context.Inscriptions
                 .Include(i => i.Candidat)
+                .Include(i => i.Formation)
                 .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formation)
-                .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formateur)
+                    .ThenInclude(s => s!.Formateur)
                 .OrderByDescending(i => i.DateDemande)
                 .ToListAsync();
         }
@@ -78,10 +109,9 @@ namespace GestionCentreFormation.DataAccess.Repositories
         {
             return await _context.Inscriptions
                 .Include(i => i.Candidat)
+                .Include(i => i.Formation)
                 .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formation)
-                .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formateur)
+                    .ThenInclude(s => s!.Formateur)
                 .FirstOrDefaultAsync(i => i.IdInscription == idInscription);
         }
 
@@ -92,7 +122,7 @@ namespace GestionCentreFormation.DataAccess.Repositories
             await _context.SaveChangesAsync();
         }
 
-        // US08 - Compter les inscriptions acceptées
+        // US08 - Compter les inscriptions acceptées d'une session
         public async Task<int> CompterInscriptionsAccepteesAsync(
             int idSession)
         {
@@ -101,20 +131,25 @@ namespace GestionCentreFormation.DataAccess.Repositories
                     i.IdSession == idSession &&
                     i.Statut == "Acceptée");
         }
+
         // US09 - Consulter les demandes du candidat connecté
         public async Task<List<Inscription>> GetInscriptionsByCandidatIdAsync(
             int idCandidat)
         {
             return await _context.Inscriptions
                 .Include(i => i.Candidat)
+                .Include(i => i.Formation)
                 .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formation)
-                .Include(i => i.SessionFormation)
-                    .ThenInclude(s => s.Formateur)
+                    .ThenInclude(s => s!.Formateur)
                 .Where(i => i.IdCandidat == idCandidat)
                 .OrderByDescending(i => i.DateDemande)
                 .ToListAsync();
-        }// US09 - Consulter les demandes du candidat connecté
-      
+        }
+        public async Task ModifierCandidatAsync(Candidat candidat)
+        {
+            _context.Candidats.Update(candidat);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

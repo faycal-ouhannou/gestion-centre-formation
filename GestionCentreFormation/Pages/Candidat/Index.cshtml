@@ -1,44 +1,57 @@
-﻿@page
+﻿
+@page
 @model GestionCentreFormation.Pages.Candidat.IndexModel
 
 @{
-    ViewData["Title"] = "Espace Candidat";
+    ViewData["Title"] = "Espace candidat";
 }
 
 <div class="container mt-5">
 
-    <h1>Bienvenue dans votre espace Candidat</h1>
+    <h1 class="mb-2">Bienvenue dans votre espace Candidat</h1>
 
-    <p class="text-muted">
+    <p class="text-muted mb-4">
         Consultez les formations et suivez vos demandes d'inscription.
     </p>
 
-    <div class="row mt-4">
+    <div class="row g-4">
 
-        <div class="col-md-6 mb-3">
-            <div class="card shadow-sm">
+        <!-- Catalogue des formations -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
                 <div class="card-body">
-                    <h5>Catalogue des formations</h5>
-                    <p>Découvrez les formations proposées par le centre.</p>
-                    <a asp-page="/Candidat/Formations/Index" class="btn btn-primary">
+                    <h5 class="card-title">Catalogue des formations</h5>
+
+                    <p class="card-text">
+                        Découvrez les formations proposées par le centre.
+                    </p>
+
+                    <a asp-page="/Candidat/Formations/Index"
+                       class="btn btn-primary">
                         Consulter le catalogue
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 mb-3">
-            <div class="card shadow-sm">
+        <!-- Mes inscriptions -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
                 <div class="card-body">
-                    <h5>Mes inscriptions</h5>
-                    <p>Consultez l'état de vos demandes d'inscription.</p>
-                    <p class="text-muted">
-                        Fonctionnalité à développer.
+                    <h5 class="card-title">Mes inscriptions</h5>
+
+                    <p class="card-text">
+                        Consultez l'état et l'évolution de vos demandes
+                        d'inscription.
                     </p>
+
+                    <a asp-page="/Candidat/Inscriptions/Index"
+                       class="btn btn-success">
+                        Mes inscriptions
+                    </a>
                 </div>
             </div>
         </div>
 
     </div>
-
 </div>

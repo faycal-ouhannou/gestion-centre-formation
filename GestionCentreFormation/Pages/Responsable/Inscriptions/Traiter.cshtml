@@ -1,4 +1,4 @@
-﻿@page "{id:int}"
+﻿@page "/Responsable/Inscriptions/Traiter/{id:int}"
 @model GestionCentreFormation.Pages.Responsable.Inscriptions.TraiterModel
 
 @{
@@ -22,31 +22,22 @@
             {
                 <h5>Informations du dossier</h5>
 
-                <p>
-                    <strong>Référence :</strong>
-                    @Model.Inscription.ReferenceDossier
-                </p>
+                <p><strong>Référence :</strong> @Model.Inscription.ReferenceDossier</p>
 
                 <p>
                     <strong>Candidat :</strong>
-                    @Model.Inscription.Candidat.Prenom
-                    @Model.Inscription.Candidat.Nom
+                    @Model.Inscription.Candidat?.Prenom
+                    @Model.Inscription.Candidat?.Nom
                 </p>
 
                 <p>
                     <strong>Email :</strong>
-                    @Model.Inscription.Candidat.Email
+                    @Model.Inscription.Candidat?.Email
                 </p>
 
                 <p>
-                    <strong>Formation :</strong>
-                    @Model.Inscription.SessionFormation.Formation.Intitule
-                </p>
-
-                <p>
-                    <strong>Formateur :</strong>
-                    @Model.Inscription.SessionFormation.Formateur.Prenom
-                    @Model.Inscription.SessionFormation.Formateur.Nom
+                    <strong>Formation demandée :</strong>
+                    @Model.Inscription.Formation?.Intitule
                 </p>
 
                 <p>
@@ -63,14 +54,42 @@
                 {
                     <hr />
 
-                    <form method="post"
-                          asp-page-handler="Accepter"
-                          asp-route-id="@Model.Inscription.IdInscription">
+                    @if (Model.SessionsDisponibles.Any())
+                    {
+                        <form method="post"
+                              asp-page-handler="Accepter"
+                              asp-route-id="@Model.Inscription.IdInscription">
 
-                        <button type="submit" class="btn btn-success">
-                            Accepter la demande
-                        </button>
-                    </form>
+                            <div class="mb-3">
+                                <label asp-for="IdSessionSelectionnee"
+                                       class="form-label">
+                                    Sélectionner une session
+                                </label>
+
+                                <select asp-for="IdSessionSelectionnee"
+                                        asp-items="Model.SessionsSelectList"
+                                        class="form-select"
+                                        required>
+                                    <option value="">-- Choisir une session --</option>
+                                </select>
+
+                                <small class="text-muted">
+                                    Seules les sessions futures de cette formation
+                                    sont proposées.
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                Affecter la session et accepter
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            Aucune session future n'est disponible pour cette formation.
+                        </div>
+                    }
 
                     <hr />
 
@@ -99,6 +118,14 @@
                     <div class="alert alert-info mt-3">
                         Cette demande a déjà été traitée.
                     </div>
+
+                    @if (Model.Inscription.Statut == "Acceptée")
+                    {
+                        <p>
+                            <strong>Session affectée :</strong>
+                            @Model.Inscription.SessionFormation?.DateDebut.ToString("dd/MM/yyyy")
+                        </p>
+                    }
 
                     @if (Model.Inscription.Statut == "Refusée")
                     {

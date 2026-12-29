@@ -4,7 +4,6 @@ using GestionCentreFormation.DataAccess.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Security.Claims;
 
 namespace GestionCentreFormation.Pages.Inscriptions
 {
@@ -24,41 +23,44 @@ namespace GestionCentreFormation.Pages.Inscriptions
         public List<SessionFormation> Sessions { get; set; } = new();
 
         public string? MessageSucces { get; set; }
+
         public string? MessageErreur { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task<IActionResult> OnGetAsync()
         {
             Sessions = await _inscriptionService
                 .GetSessionsDisponiblesAsync();
+
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // Récupérer l'identifiant du candidat connecté
-            var idUtilisateurClaim =
-                User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (!int.TryParse(idUtilisateurClaim, out int idUtilisateur))
-            {
-                return Forbid();
-            }
-
-            // Soumettre la demande
-            var resultat = await _inscriptionService
-                .SoumettreInscriptionAsync(idUtilisateur, IdSession);
-
-            // Recharger les sessions
             Sessions = await _inscriptionService
                 .GetSessionsDisponiblesAsync();
 
-            if (!resultat.Succes)
+            if (IdSession <= 0)
             {
-                MessageErreur = resultat.Message;
+                MessageErreur = "Veuillez sélectionner une session.";
                 return Page();
             }
 
-            MessageSucces = resultat.Message;
-            return Page();
+            // Retrouver la session sélectionnée
+            var session = Sessions.FirstOrDefault(
+                s => s.IdSession == IdSession
+            );
+
+            if (session == null)
+            {
+                MessageErreur = "La session sélectionnée est introuvable.";
+                return Page();
+            }
+
+            // Rediriger vers le nouveau formulaire US12
+            return RedirectToPage(
+                "/Candidat/Inscriptions/Demander",
+                new { idFormation = session.IdFormation }
+            );
         }
     }
 }

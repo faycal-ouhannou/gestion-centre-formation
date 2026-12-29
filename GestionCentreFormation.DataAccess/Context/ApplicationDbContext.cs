@@ -1,4 +1,5 @@
 ﻿
+
 using GestionCentreFormation.DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,12 +44,22 @@ namespace GestionCentreFormation.DataAccess.Context
                 entity.ToTable("Utilisateur");
                 entity.HasKey(e => e.IdUtilisateur);
 
-                entity.Property(e => e.Nom).HasMaxLength(50).IsRequired();
-                entity.Property(e => e.Prenom).HasMaxLength(50).IsRequired();
-                entity.Property(e => e.Email).HasMaxLength(100).IsRequired();
-                entity.Property(e => e.MotDePasseHash).HasMaxLength(255).IsRequired();
+                entity.Property(e => e.Nom)
+                    .HasMaxLength(50)
+                    .IsRequired();
 
-                // Valeurs générées par MySQL
+                entity.Property(e => e.Prenom)
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                entity.Property(e => e.Email)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                entity.Property(e => e.MotDePasseHash)
+                    .HasMaxLength(255)
+                    .IsRequired();
+
                 entity.Property(e => e.DateCreation)
                     .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
@@ -68,9 +79,17 @@ namespace GestionCentreFormation.DataAccess.Context
                 entity.ToTable("Candidat");
                 entity.HasKey(e => e.IdCandidat);
 
-                entity.Property(e => e.Nom).HasMaxLength(50).IsRequired();
-                entity.Property(e => e.Prenom).HasMaxLength(50).IsRequired();
-                entity.Property(e => e.Email).HasMaxLength(100).IsRequired();
+                entity.Property(e => e.Nom)
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                entity.Property(e => e.Prenom)
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                entity.Property(e => e.Email)
+                    .HasMaxLength(100)
+                    .IsRequired();
 
                 entity.HasIndex(e => e.IdUtilisateur).IsUnique();
 
@@ -86,9 +105,16 @@ namespace GestionCentreFormation.DataAccess.Context
                 entity.ToTable("Formation");
                 entity.HasKey(e => e.IdFormation);
 
-                entity.Property(e => e.Code).HasMaxLength(20).IsRequired();
-                entity.Property(e => e.Intitule).HasMaxLength(100).IsRequired();
-                entity.Property(e => e.Tarif).HasPrecision(10, 2);
+                entity.Property(e => e.Code)
+                    .HasMaxLength(20)
+                    .IsRequired();
+
+                entity.Property(e => e.Intitule)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                entity.Property(e => e.Tarif)
+                    .HasPrecision(10, 2);
 
                 entity.HasIndex(e => e.Code).IsUnique();
             });
@@ -129,16 +155,28 @@ namespace GestionCentreFormation.DataAccess.Context
                 entity.Property(e => e.MotifRefus)
                     .HasMaxLength(255);
 
-                entity.HasIndex(e => e.ReferenceDossier).IsUnique();
+                entity.HasIndex(e => e.ReferenceDossier)
+                    .IsUnique();
 
+                // Relation obligatoire avec Candidat
                 entity.HasOne(e => e.Candidat)
                     .WithMany()
-                    .HasForeignKey(e => e.IdCandidat);
+                    .HasForeignKey(e => e.IdCandidat)
+                    .IsRequired();
 
+                // Relation obligatoire avec Formation
+                entity.HasOne(e => e.Formation)
+                    .WithMany()
+                    .HasForeignKey(e => e.IdFormation)
+                    .IsRequired();
+
+                // Relation facultative avec SessionFormation
                 entity.HasOne(e => e.SessionFormation)
                     .WithMany(e => e.Inscriptions)
-                    .HasForeignKey(e => e.IdSession);
+                    .HasForeignKey(e => e.IdSession)
+                    .IsRequired(false);
             });
         }
     }
 }
+
