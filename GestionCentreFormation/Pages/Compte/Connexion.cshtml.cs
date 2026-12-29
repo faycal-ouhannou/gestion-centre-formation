@@ -27,6 +27,25 @@ namespace GestionCentreFormation.Pages.Compte
 
         public async Task<IActionResult> OnPostAsync()
         {
+            // ==========================================
+            // DIAGNOSTIC TEMPORAIRE
+            // ==========================================
+            Console.WriteLine("========== TEST CONNEXION ==========");
+            Console.WriteLine($"Email reçu : {Email}");
+            Console.WriteLine($"Mot de passe vide : {string.IsNullOrEmpty(MotDePasse)}");
+            Console.WriteLine($"Longueur du mot de passe : {MotDePasse?.Length ?? 0}");
+
+            bool test = await _authentificationService.TesterMotDePasseAsync(
+                Email,
+                MotDePasse
+            );
+
+            Console.WriteLine($"Résultat vérification hash : {test}");
+            Console.WriteLine("===================================");
+
+            // ==========================================
+            // CONNEXION NORMALE
+            // ==========================================
             var utilisateur = await _authentificationService.SeConnecterAsync(
                 Email,
                 MotDePasse
@@ -38,17 +57,30 @@ namespace GestionCentreFormation.Pages.Compte
                 return Page();
             }
 
+            // ==========================================
+            // CREATION DES CLAIMS
+            // ==========================================
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier,
-                    utilisateur.IdUtilisateur.ToString()),
+                new Claim(
+                    ClaimTypes.NameIdentifier,
+                    utilisateur.IdUtilisateur.ToString()
+                ),
 
-                new Claim(ClaimTypes.Name,
-                    utilisateur.Prenom + " " + utilisateur.Nom),
+                new Claim(
+                    ClaimTypes.Name,
+                    utilisateur.Prenom + " " + utilisateur.Nom
+                ),
 
-                new Claim(ClaimTypes.Email, utilisateur.Email),
+                new Claim(
+                    ClaimTypes.Email,
+                    utilisateur.Email
+                ),
 
-                new Claim(ClaimTypes.Role, utilisateur.Role.NomRole)
+                new Claim(
+                    ClaimTypes.Role,
+                    utilisateur.Role.NomRole
+                )
             };
 
             var identity = new ClaimsIdentity(
@@ -58,12 +90,17 @@ namespace GestionCentreFormation.Pages.Compte
 
             var principal = new ClaimsPrincipal(identity);
 
+            // ==========================================
+            // CONNEXION PAR COOKIE
+            // ==========================================
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 principal
             );
 
-
+            // ==========================================
+            // REDIRECTION SELON LE ROLE
+            // ==========================================
             return utilisateur.Role.NomRole switch
             {
                 "Responsable" => RedirectToPage("/Responsable/Index"),
@@ -71,7 +108,6 @@ namespace GestionCentreFormation.Pages.Compte
                 "Formateur" => RedirectToPage("/Formateur/Index"),
                 _ => RedirectToPage("/Compte/Connexion")
             };
-
         }
     }
 }

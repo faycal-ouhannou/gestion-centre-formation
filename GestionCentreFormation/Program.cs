@@ -7,26 +7,38 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuration de Razor Pages
+// ==========================================
+// CONFIGURATION RAZOR PAGES
+// ==========================================
 builder.Services.AddRazorPages();
 
-// Injection des dépendances - Formations
+// ==========================================
+// INJECTION DES DEPENDANCES - FORMATIONS
+// ==========================================
 builder.Services.AddScoped<FormationRepository>();
 builder.Services.AddScoped<FormationService>();
 
-// Injection des dépendances - Sessions (US05)
+// ==========================================
+// INJECTION DES DEPENDANCES - SESSIONS (US05)
+// ==========================================
 builder.Services.AddScoped<SessionFormationRepository>();
 builder.Services.AddScoped<SessionFormationService>();
 
-// Injection des dépendances - Authentification
+// ==========================================
+// INJECTION DES DEPENDANCES - AUTHENTIFICATION
+// ==========================================
 builder.Services.AddScoped<UtilisateurRepository>();
 builder.Services.AddScoped<AuthentificationService>();
 
-// Injection des dépendances - Inscriptions
+// ==========================================
+// INJECTION DES DEPENDANCES - INSCRIPTIONS
+// ==========================================
 builder.Services.AddScoped<InscriptionRepository>();
 builder.Services.AddScoped<InscriptionService>();
 
-// Configuration de MySQL
+// ==========================================
+// CONFIGURATION MYSQL
+// ==========================================
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection");
 
@@ -37,26 +49,46 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
-// Configuration de l'authentification par cookies
-builder.Services.AddAuthentication(
-    CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
+// ==========================================
+// AUTHENTIFICATION PAR COOKIES
+// ==========================================
+builder.Services
+    .AddAuthentication(options =>
     {
-        options.LoginPath = "/Compte/Connexion";
-        options.AccessDeniedPath = "/Compte/AccesRefuse";
+        options.DefaultAuthenticateScheme =
+            CookieAuthenticationDefaults.AuthenticationScheme;
 
-        options.Cookie.Name = "GestionCentreFormation.Auth";
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.DefaultSignInScheme =
+            CookieAuthenticationDefaults.AuthenticationScheme;
 
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
-        options.SlidingExpiration = true;
-    });
+        options.DefaultChallengeScheme =
+            CookieAuthenticationDefaults.AuthenticationScheme;
+    })
+    .AddCookie(
+        CookieAuthenticationDefaults.AuthenticationScheme,
+        options =>
+        {
+            options.LoginPath = "/Compte/Connexion";
+            options.AccessDeniedPath = "/Compte/AccesRefuse";
 
-// Configuration des autorisations
+            options.Cookie.Name = "GestionCentreFormation.Auth";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.SameSite = SameSiteMode.Lax;
+
+            options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+            options.SlidingExpiration = true;
+        }
+    );
+
+// ==========================================
+// CONFIGURATION DES AUTORISATIONS
+// ==========================================
 builder.Services.AddAuthorization();
 
+// ==========================================
+// CONSTRUCTION DE L'APPLICATION
+// ==========================================
 var app = builder.Build();
 
 // ==========================================
@@ -90,7 +122,9 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Configuration HTTP
+// ==========================================
+// CONFIGURATION HTTP
+// ==========================================
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -102,10 +136,15 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Authentification et autorisation
+// ==========================================
+// AUTHENTIFICATION ET AUTORISATION
+// ==========================================
 app.UseAuthentication();
 app.UseAuthorization();
 
+// ==========================================
+// ROUTES RAZOR PAGES
+// ==========================================
 app.MapRazorPages();
 
 app.Run();

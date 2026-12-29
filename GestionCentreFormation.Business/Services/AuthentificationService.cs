@@ -99,5 +99,19 @@ namespace GestionCentreFormation.Business.Services
                 return false;
             }
         }
+        public async Task<bool> TesterMotDePasseAsync(
+    string email,
+    string motDePasse)
+        {
+            var utilisateur =
+                await _utilisateurRepository.GetByEmailAsync(email);
+
+            if (utilisateur == null)
+                return false;
+
+            return VerifierMotDePasse(
+                motDePasse,
+                utilisateur.MotDePasseHash);
+        }
     }
 }
