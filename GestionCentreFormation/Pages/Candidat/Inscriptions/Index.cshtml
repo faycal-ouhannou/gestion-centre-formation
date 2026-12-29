@@ -1,0 +1,82 @@
+﻿@page
+@model GestionCentreFormation.Pages.Candidat.Inscriptions.IndexModel
+
+@{
+    ViewData["Title"] = "Mes demandes d'inscription";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Mes demandes d'inscription</h2>
+
+    @if (Model.Inscriptions == null || !Model.Inscriptions.Any())
+    {
+        <div class="alert alert-info">
+            Vous n'avez aucune demande d'inscription pour le moment.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Référence</th>
+                        <th>Formation</th>
+                        <th>Session</th>
+                        <th>Date de demande</th>
+                        <th>Statut</th>
+                        <th>Motif du refus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var inscription in Model.Inscriptions)
+                    {
+                        <tr>
+                            <td>@inscription.ReferenceDossier</td>
+
+                            <td>
+                                @inscription.SessionFormation?.Formation?.Intitule
+                            </td>
+
+                            <td>
+                                @inscription.SessionFormation?.DateDebut.ToString("dd/MM/yyyy")
+                                -
+                                @inscription.SessionFormation?.DateFin.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @inscription.DateDemande.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @if (inscription.Statut == "Acceptée")
+                                {
+                                    <span class="badge bg-success">Acceptée</span>
+                                }
+                                else if (inscription.Statut == "Refusée")
+                                {
+                                    <span class="badge bg-danger">Refusée</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">En attente</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (inscription.Statut == "Refusée")
+                                {
+                                    @(inscription.MotifRefus ?? "Aucun motif communiqué")
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

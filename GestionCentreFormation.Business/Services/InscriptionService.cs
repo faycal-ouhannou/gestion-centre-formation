@@ -177,6 +177,26 @@ namespace GestionCentreFormation.Business.Services
 
             return (true, "La demande d'inscription a été refusée.");
         }
-       
+        // ==========================================
+        // US09 - Consulter les demandes du candidat
+        // ==========================================
+
+        public async Task<List<Inscription>> GetInscriptionsByCandidatIdAsync(
+            int idCandidat)
+        {
+            if (idCandidat <= 0)
+            {
+                return new List<Inscription>();
+            }
+
+            return await _inscriptionRepository
+                .GetInscriptionsByCandidatIdAsync(idCandidat);
+        }
+        public async Task<Candidat?> GetCandidatByUtilisateurIdAsync(
+    int idUtilisateur)
+        {
+            return await _inscriptionRepository
+                .GetCandidatByUtilisateurIdAsync(idUtilisateur);
+        }
     }
 }

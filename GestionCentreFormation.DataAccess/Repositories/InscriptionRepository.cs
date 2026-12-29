@@ -101,6 +101,20 @@ namespace GestionCentreFormation.DataAccess.Repositories
                     i.IdSession == idSession &&
                     i.Statut == "Acceptée");
         }
-
+        // US09 - Consulter les demandes du candidat connecté
+        public async Task<List<Inscription>> GetInscriptionsByCandidatIdAsync(
+            int idCandidat)
+        {
+            return await _context.Inscriptions
+                .Include(i => i.Candidat)
+                .Include(i => i.SessionFormation)
+                    .ThenInclude(s => s.Formation)
+                .Include(i => i.SessionFormation)
+                    .ThenInclude(s => s.Formateur)
+                .Where(i => i.IdCandidat == idCandidat)
+                .OrderByDescending(i => i.DateDemande)
+                .ToListAsync();
+        }// US09 - Consulter les demandes du candidat connecté
+      
     }
 }
