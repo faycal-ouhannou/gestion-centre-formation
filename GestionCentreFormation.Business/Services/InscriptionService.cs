@@ -275,5 +275,28 @@ namespace GestionCentreFormation.Business.Services
             return await _inscriptionRepository
                 .GetFormationByIdAsync(idFormation);
         }
+        // ==========================================
+        // US13 - Consulter les participants d'une session
+        // ==========================================
+
+        public async Task<List<Inscription>>
+            GetParticipantsBySessionIdAsync(int idSession)
+        {
+            if (idSession <= 0)
+                return new List<Inscription>();
+
+            return await _inscriptionRepository
+                .GetParticipantsBySessionIdAsync(idSession);
+        }
+        // US13 - Consulter les participants des sessions d'un formateur
+        public async Task<List<Inscription>>
+            GetParticipantsByFormateurIdAsync(int idFormateur)
+        {
+            if (idFormateur <= 0)
+                return new List<Inscription>();
+
+            return await _inscriptionRepository
+                .GetParticipantsByFormateurIdAsync(idFormateur);
+        }
     }
 }

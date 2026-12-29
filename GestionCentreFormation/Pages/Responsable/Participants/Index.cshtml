@@ -1,0 +1,83 @@
+﻿@page
+@model GestionCentreFormation.Pages.Responsable.Participants.IndexModel
+
+@{
+    ViewData["Title"] = "Consulter les participants";
+}
+
+<div class="container mt-4">
+
+    <h2>Consulter les participants</h2>
+    <p class="text-muted">
+        Sélectionnez une session pour afficher ses participants.
+    </p>
+
+    <form method="get" class="card p-3 mb-4">
+        <label asp-for="IdSessionSelectionnee" class="form-label">
+            Session de formation
+        </label>
+
+        <select name="idSession" class="form-select">
+            <option value="">-- Sélectionner une session --</option>
+
+            @foreach (var session in Model.Sessions)
+            {
+                <option value="@session.IdSession"
+                        selected="@(Model.IdSessionSelectionnee == session.IdSession)">
+                    Session @session.IdSession -
+                    @session.Formation?.Intitule -
+                    @session.DateDebut.ToString("dd/MM/yyyy")
+                </option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Consulter les participants
+        </button>
+    </form>
+
+    @if (Model.IdSessionSelectionnee.HasValue)
+    {
+        <h4>Liste des participants</h4>
+
+        @if (Model.Participants.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Email</th>
+                            <th>Formation</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var inscription in Model.Participants)
+                        {
+                            <tr>
+                                <td>@inscription.Candidat.Nom</td>
+                                <td>@inscription.Candidat.Prenom</td>
+                                <td>@inscription.Candidat.Email</td>
+                                <td>@inscription.Formation.Intitule</td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        @inscription.Statut
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Aucun participant accepté dans cette session.
+            </div>
+        }
+    }
+</div>

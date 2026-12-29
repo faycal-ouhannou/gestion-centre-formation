@@ -151,5 +151,36 @@ namespace GestionCentreFormation.DataAccess.Repositories
 
             await _context.SaveChangesAsync();
         }
+        // US13 - Consulter les participants d'une session
+        public async Task<List<Inscription>> GetParticipantsBySessionIdAsync(
+            int idSession)
+        {
+            return await _context.Inscriptions
+                .Include(i => i.Candidat)
+                .Include(i => i.Formation)
+                .Include(i => i.SessionFormation)
+                .Where(i =>
+                    i.IdSession == idSession &&
+                    i.Statut == "Acceptée")
+                .OrderBy(i => i.Candidat.Nom)
+                .ThenBy(i => i.Candidat.Prenom)
+                .ToListAsync();
+        }
+        // US13 - Consulter les participants des sessions d'un formateur
+        public async Task<List<Inscription>>
+            GetParticipantsByFormateurIdAsync(int idFormateur)
+        {
+            return await _context.Inscriptions
+                .Include(i => i.Candidat)
+                .Include(i => i.Formation)
+                .Include(i => i.SessionFormation)
+                .Where(i =>
+                    i.SessionFormation != null &&
+                    i.SessionFormation.IdFormateur == idFormateur &&
+                    i.Statut == "Acceptée")
+                .OrderBy(i => i.SessionFormation!.DateDebut)
+                .ThenBy(i => i.Candidat.Nom)
+                .ToListAsync();
+        }
     }
 }
