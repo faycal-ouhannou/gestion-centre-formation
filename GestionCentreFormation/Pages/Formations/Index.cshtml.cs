@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace GestionCentreFormation.Pages.Formations
 {
-    [Authorize]
+    [Authorize(Roles = "Responsable")]
     public class IndexModel : PageModel
     {
         private readonly FormationService _formationService;
