@@ -2,17 +2,13 @@
 @model GestionCentreFormation.Pages.Responsable.Inscriptions.IndexModel
 
 @{
-    ViewData["Title"] = "Demandes d'inscription";
+    ViewData["Title"] = "Suivi des inscriptions";
 }
 
 <div class="container mt-4">
 
-    <h2>Liste des demandes d'inscription</h2>
+    <h2 class="mb-4">Suivi des inscriptions</h2>
 
-    <p class="text-muted">
-        Nombre total de demandes :
-        <strong>@Model.TotalDemandes</strong>
-    </p>
     @if (!string.IsNullOrEmpty(Model.MessageSucces))
     {
         <div class="alert alert-success">
@@ -20,87 +16,132 @@
         </div>
     }
 
-    <div class="card shadow-sm mt-3">
+    <!-- Filtres -->
+    <div class="card shadow-sm mb-4">
         <div class="card-body">
+
+            <h5>Filtrer les demandes</h5>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                <a asp-page="./Index"
+                   class="btn btn-outline-primary">
+                    Toutes
+                </a>
+
+                <a asp-page="./Index"
+                   asp-route-statut="En attente"
+                   class="btn btn-outline-warning">
+                    En attente
+                </a>
+
+                <a asp-page="./Index"
+                   asp-route-statut="Acceptée"
+                   class="btn btn-outline-success">
+                    Acceptées
+                </a>
+
+                <a asp-page="./Index"
+                   asp-route-statut="Refusée"
+                   class="btn btn-outline-danger">
+                    Refusées
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau des demandes -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5 class="mb-3">Liste des demandes d'inscription</h5>
 
             @if (Model.Inscriptions.Any())
             {
-                <table class="table table-bordered table-striped">
-                    <thead>
-                        <tr>
-                            <th>Référence</th>
-                            <th>Candidat</th>
-                            <th>Formation</th>
-                            <th>Date demande</th>
-                            <th>Statut</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                <div class="table-responsive">
 
-                    <tbody>
-                        @foreach (var inscription in Model.Inscriptions)
-                        {
+                    <table class="table table-bordered table-striped align-middle">
+
+                        <thead class="table-dark">
                             <tr>
-                                <td>@inscription.ReferenceDossier</td>
-
-                                <td>
-                                    @inscription.Candidat.Prenom
-                                    @inscription.Candidat.Nom
-                                </td>
-
-                                <td>
-                                    @inscription.SessionFormation.Formation.Intitule
-                                </td>
-
-                                <td>
-                                    @inscription.DateDemande.ToString("dd/MM/yyyy")
-                                </td>
-
-                                <td>
-                                    @if (inscription.Statut == "Acceptée")
-                                    {
-                                        <span class="badge bg-success">
-                                            Acceptée
-                                        </span>
-                                    }
-                                    else if (inscription.Statut == "Refusée")
-                                    {
-                                        <span class="badge bg-danger">
-                                            Refusée
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-warning text-dark">
-                                            En attente
-                                        </span>
-                                    }
-                                </td>
-
-                                <td>
-                                    <a asp-page="/Responsable/Inscriptions/Traiter"
-                                       asp-route-id="@inscription.IdInscription"
-                                       class="btn btn-primary btn-sm">
-                                        Traiter
-                                    </a>
-                                </td>
+                                <th>Référence</th>
+                                <th>Candidat</th>
+                                <th>Formation</th>
+                                <th>Date de demande</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var inscription in Model.Inscriptions)
+                            {
+                                <tr>
+                                    <td>@inscription.ReferenceDossier</td>
+
+                                    <td>
+                                        @inscription.Candidat?.Prenom
+                                        @inscription.Candidat?.Nom
+                                    </td>
+
+                                    <td>
+                                        @inscription.SessionFormation?.Formation?.Intitule
+                                    </td>
+
+                                    <td>
+                                        @inscription.DateDemande.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (inscription.Statut == "Acceptée")
+                                        {
+                                            <span class="badge bg-success">
+                                                Acceptée
+                                            </span>
+                                        }
+                                        else if (inscription.Statut == "Refusée")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Refusée
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                En attente
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <a asp-page="/Responsable/Inscriptions/Traiter"
+                                           asp-route-id="@inscription.IdInscription"
+                                           class="btn btn-primary btn-sm">
+                                            Consulter / Traiter
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
             }
             else
             {
                 <div class="alert alert-info">
-                    Aucune demande d'inscription disponible.
+                    Aucune demande ne correspond à ce filtre.
                 </div>
             }
 
             <a asp-page="/Responsable/Index"
-               class="btn btn-secondary">
+               class="btn btn-secondary mt-3">
                 Retour
             </a>
 
         </div>
     </div>
+
 </div>
